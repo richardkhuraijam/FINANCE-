@@ -101,6 +101,17 @@ See [`.env.example`](.env.example) for the full list. Key variables:
 | GET | `/api/v1/auth/me` | Bearer | Current user profile |
 | GET | `/api/v1/users` | Admin | List users |
 | PATCH | `/api/v1/users/{id}/role` | Admin | Update user role |
+| GET/POST | `/api/v1/accounts` | Bearer | List / create accounts |
+| GET/PATCH/DELETE | `/api/v1/accounts/{id}` | Bearer | Account CRUD |
+| GET/POST | `/api/v1/transactions` | Bearer | List / create transactions |
+| GET/PATCH/DELETE | `/api/v1/transactions/{id}` | Bearer | Transaction CRUD |
+| GET/POST | `/api/v1/budgets` | Bearer | List / create budgets |
+| GET | `/api/v1/budgets/{id}/summary` | Bearer | Spent vs limit for budget period |
+| GET/PATCH/DELETE | `/api/v1/budgets/{id}` | Bearer | Budget CRUD |
+| GET/POST | `/api/v1/goals` | Bearer | List / create savings goals |
+| GET/PATCH/DELETE | `/api/v1/goals/{id}` | Bearer | Goal CRUD (includes progress %) |
+| GET/POST | `/api/v1/reminders` | Bearer | List / create bill reminders |
+| GET/PATCH/DELETE | `/api/v1/reminders/{id}` | Bearer | Reminder CRUD |
 
 ## Running Tests
 
@@ -116,7 +127,7 @@ pytest tests/ -v
 
 - [x] **Phase 1–2**: Repo scaffold, FastAPI skeleton, Postgres + Alembic
 - [x] **Phase 3**: Auth (JWT, RBAC) + tests
-- [ ] **Phase 4**: Core CRUD (accounts, transactions, budgets, goals, reminders)
+- [x] **Phase 4**: Core CRUD (accounts, transactions, budgets, goals, reminders)
 - [ ] **Phase 5**: Document upload + RAG pipeline + ChromaDB
 - [ ] **Phase 6**: RAG query endpoint with citations
 - [ ] **Phase 7**: Recommendation layer
