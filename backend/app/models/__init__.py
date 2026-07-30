@@ -1,5 +1,6 @@
 """SQLAlchemy ORM models — import all for Alembic autogenerate."""
 
+from app.models.auth import RefreshToken
 from app.models.conversation import AuditLog, Conversation, Message, SourceCitation
 from app.models.documents import Document, DocumentChunk
 from app.models.enums import (
@@ -31,6 +32,7 @@ __all__ = [
     "GoalType",
     "Message",
     "MessageRole",
+    "RefreshToken",
     "Reminder",
     "ReminderStatus",
     "SourceCitation",

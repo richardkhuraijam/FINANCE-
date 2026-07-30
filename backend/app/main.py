@@ -21,7 +21,7 @@ from app.core.exceptions import (
     unhandled_exception_handler,
 )
 from app.core.logging import get_logger, setup_logging
-from app.routers import health_router
+from app.routers import auth_router, health_router, users_router
 from fastapi import HTTPException
 
 settings = get_settings()
@@ -77,6 +77,8 @@ def create_app() -> FastAPI:
 
     # API routes
     app.include_router(health_router, prefix=settings.api_v1_prefix)
+    app.include_router(auth_router, prefix=settings.api_v1_prefix)
+    app.include_router(users_router, prefix=settings.api_v1_prefix)
 
     # Static frontend (dashboard served from /)
     if FRONTEND_DIR.is_dir():

@@ -68,6 +68,7 @@ pip install -r backend/requirements.txt
 createdb finance_rag
 
 # Run migrations
+# Run migrations
 cd backend && alembic upgrade head
 
 # Start server
@@ -86,26 +87,35 @@ See [`.env.example`](.env.example) for the full list. Key variables:
 | `ANTHROPIC_API_KEY` | Claude API key (RAG phases) |
 | `CHROMA_PERSIST_DIR` | Local ChromaDB storage path |
 
-## API Endpoints (Phase 1–2)
+## API Endpoints (Phase 1–3)
 
-| Method | Path | Description |
-|--------|------|-------------|
-| GET | `/api/v1/health` | Liveness check |
-| GET | `/api/v1/health/ready` | Readiness + DB connectivity |
+| Method | Path | Auth | Description |
+|--------|------|------|-------------|
+| GET | `/api/v1/health` | — | Liveness check |
+| GET | `/api/v1/health/ready` | — | Readiness + DB connectivity |
+| POST | `/api/v1/auth/register` | — | Register customer account |
+| POST | `/api/v1/auth/login` | — | Login, receive JWT + refresh token |
+| POST | `/api/v1/auth/refresh` | — | Rotate refresh token |
+| POST | `/api/v1/auth/logout` | — | Revoke refresh token |
+| POST | `/api/v1/auth/logout-all` | Bearer | Revoke all sessions |
+| GET | `/api/v1/auth/me` | Bearer | Current user profile |
+| GET | `/api/v1/users` | Admin | List users |
+| PATCH | `/api/v1/users/{id}/role` | Admin | Update user role |
 
 ## Running Tests
 
 ```bash
-# Requires a running Postgres instance (or use CI)
+# Requires a running Postgres instance (or use CI / docker compose)
 export DATABASE_URL=postgresql+asyncpg://finance_user:finance_pass@localhost:5432/finance_rag_test
 export DATABASE_URL_SYNC=postgresql://finance_user:finance_pass@localhost:5432/finance_rag_test
-cd backend && pytest ../tests/ -v
+export SECRET_KEY=test-secret-key
+pytest tests/ -v
 ```
 
 ## Build Phases
 
 - [x] **Phase 1–2**: Repo scaffold, FastAPI skeleton, Postgres + Alembic
-- [ ] **Phase 3**: Auth (JWT, RBAC) + tests
+- [x] **Phase 3**: Auth (JWT, RBAC) + tests
 - [ ] **Phase 4**: Core CRUD (accounts, transactions, budgets, goals, reminders)
 - [ ] **Phase 5**: Document upload + RAG pipeline + ChromaDB
 - [ ] **Phase 6**: RAG query endpoint with citations

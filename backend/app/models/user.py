@@ -13,6 +13,7 @@ if TYPE_CHECKING:
     from app.models.financial import Account, Budget, Goal, Reminder, Transaction
     from app.models.documents import Document
     from app.models.conversation import Conversation, AuditLog
+    from app.models.auth import RefreshToken
 
 
 class User(Base, UUIDPrimaryKeyMixin, TimestampMixin):
@@ -60,6 +61,9 @@ class User(Base, UUIDPrimaryKeyMixin, TimestampMixin):
         back_populates="user", cascade="all, delete-orphan"
     )
     audit_logs: Mapped[List["AuditLog"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    refresh_tokens: Mapped[List["RefreshToken"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
 
